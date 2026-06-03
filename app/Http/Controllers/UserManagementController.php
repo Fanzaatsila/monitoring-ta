@@ -15,6 +15,34 @@ class UserManagementController extends Controller
 {
     public function manage_dosen()
     {   
+        $now = now();
+        $missingDosenUsers = User::query()
+            ->where('role', 2)
+            ->whereNotIn('nomor_induk', function ($query) {
+                $query->select('nip')->from('tbl_dosen');
+            })
+            ->whereNotIn('email', function ($query) {
+                $query->select('email')->from('tbl_dosen');
+            })
+            ->select(['nomor_induk', 'name', 'email'])
+            ->get();
+
+        if ($missingDosenUsers->isNotEmpty()) {
+            DB::table('tbl_dosen')->insert(
+                $missingDosenUsers
+                    ->map(function ($user) use ($now) {
+                        return [
+                            'nip' => (string) $user->nomor_induk,
+                            'nama' => $user->name,
+                            'email' => $user->email,
+                            'created_at' => $now,
+                            'updated_at' => $now,
+                        ];
+                    })
+                    ->all()
+            );
+        }
+
         $dosen = DB::table('tbl_dosen')
             ->join('users', 'tbl_dosen.nip', '=', 'users.nomor_induk')
             ->leftJoin('tbl_kbk', 'tbl_dosen.id_kbk', '=', 'tbl_kbk.id_kbk')
@@ -33,6 +61,34 @@ class UserManagementController extends Controller
 
     public function manage_mhs(Request $request)
     {
+        $now = now();
+        $missingMahasiswaUsers = User::query()
+            ->where('role', 3)
+            ->whereNotIn('nomor_induk', function ($query) {
+                $query->select('nim')->from('tbl_mahasiswa');
+            })
+            ->whereNotIn('email', function ($query) {
+                $query->select('email')->from('tbl_mahasiswa');
+            })
+            ->select(['nomor_induk', 'name', 'email'])
+            ->get();
+
+        if ($missingMahasiswaUsers->isNotEmpty()) {
+            DB::table('tbl_mahasiswa')->insert(
+                $missingMahasiswaUsers
+                    ->map(function ($user) use ($now) {
+                        return [
+                            'nim' => (string) $user->nomor_induk,
+                            'nama' => $user->name,
+                            'email' => $user->email,
+                            'created_at' => $now,
+                            'updated_at' => $now,
+                        ];
+                    })
+                    ->all()
+            );
+        }
+
         $query = DB::table('tbl_mahasiswa')
             ->join('users', 'tbl_mahasiswa.nim', '=', 'users.nomor_induk')
             ->leftJoin('tbl_prodi', 'tbl_mahasiswa.id_prodi', '=', 'tbl_prodi.id_prodi')

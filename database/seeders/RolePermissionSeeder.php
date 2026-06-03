@@ -23,9 +23,9 @@ class RolePermissionSeeder extends Seeder
 
     private function seedProdi()
     {
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        Schema::disableForeignKeyConstraints();
         DB::table('tbl_prodi')->truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        Schema::enableForeignKeyConstraints();
 
         $prodi = [
             ['id_prodi' => 1, 'nama_prodi' => 'D3-Teknik Informatika'],
@@ -41,9 +41,9 @@ class RolePermissionSeeder extends Seeder
 
     private function seedKbk()
     {
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        Schema::disableForeignKeyConstraints();
         DB::table('tbl_kbk')->truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        Schema::enableForeignKeyConstraints();
 
         $kbk = [
             ['id_kbk' => 1, 'kbk' => 'SI & DB', 'deskripsi' => 'Sistem Informasi & Database'],

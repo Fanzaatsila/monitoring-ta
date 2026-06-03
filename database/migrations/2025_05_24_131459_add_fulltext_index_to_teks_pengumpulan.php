@@ -8,11 +8,25 @@ class AddFulltextIndexToTeksPengumpulan extends Migration
 {
     public function up()
     {
-        DB::statement('ALTER TABLE tbl_kota_has_artefak ADD FULLTEXT fulltext_teks_pengumpulan (teks_pengumpulan)');
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement('ALTER TABLE tbl_kota_has_artefak ADD FULLTEXT fulltext_teks_pengumpulan (teks_pengumpulan)');
+            return;
+        }
+
+        Schema::table('tbl_kota_has_artefak', function (Blueprint $table) {
+            $table->index('teks_pengumpulan', 'fulltext_teks_pengumpulan');
+        });
     }
 
     public function down()
     {
-        DB::statement('ALTER TABLE tbl_kota_has_artefak DROP INDEX fulltext_teks_pengumpulan');
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement('ALTER TABLE tbl_kota_has_artefak DROP INDEX fulltext_teks_pengumpulan');
+            return;
+        }
+
+        Schema::table('tbl_kota_has_artefak', function (Blueprint $table) {
+            $table->dropIndex('fulltext_teks_pengumpulan');
+        });
     }
 }

@@ -24,13 +24,13 @@ class UserSeeder extends Seeder
         }
 
         // Disable foreign key checks for safe truncate
-        DB::statement('SET FOREIGN_KEY_CHECKS=0');
+        Schema::disableForeignKeyConstraints();
 
         // Truncate users table (will be recreated with fresh data)
         DB::table('users')->truncate();
 
         // Re-enable foreign key checks
-        DB::statement('SET FOREIGN_KEY_CHECKS=1');
+        Schema::enableForeignKeyConstraints();
 
         $this->command->info('Seeding users table...');
 

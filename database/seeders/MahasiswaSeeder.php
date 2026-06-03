@@ -17,14 +17,14 @@ class MahasiswaSeeder extends Seeder
     public function run(): void
     {
         // Disable foreign key checks
-        DB::statement('SET FOREIGN_KEY_CHECKS=0');
+        Schema::disableForeignKeyConstraints();
         
         // Truncate table
         if (Schema::hasTable('tbl_mahasiswa')) {
             DB::table('tbl_mahasiswa')->truncate();
         }
         
-        DB::statement('SET FOREIGN_KEY_CHECKS=1');
+        Schema::enableForeignKeyConstraints();
 
         $mahasiswaData = [
             ['nim' => '221524033', 'id_prodi' => 2, 'kelas' => 'A', 'tahun_masuk' => 2022, 'tahun_ta' => 2025],

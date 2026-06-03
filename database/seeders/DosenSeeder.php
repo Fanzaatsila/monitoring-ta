@@ -17,14 +17,14 @@ class DosenSeeder extends Seeder
     public function run(): void
     {
         // Disable foreign key checks
-        DB::statement('SET FOREIGN_KEY_CHECKS=0');
+        Schema::disableForeignKeyConstraints();
         
         // Truncate table
         if (Schema::hasTable('tbl_dosen')) {
             DB::table('tbl_dosen')->truncate();
         }
         
-        DB::statement('SET FOREIGN_KEY_CHECKS=1');
+        Schema::enableForeignKeyConstraints();
 
         // Get all dosen users (role = 2)
         $dosenUsers = User::where('role', 2)->get();
